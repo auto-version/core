@@ -1,4 +1,4 @@
-import { Template } from "./commont.js";
+import type { Template } from "./commont.js";
 import type { Label, VersionType } from "./label.ts";
 
 export type Version = {

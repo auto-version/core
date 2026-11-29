@@ -1,1 +1,1 @@
-export type Template = string
+export type Template = string;

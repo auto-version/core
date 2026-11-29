@@ -59,19 +59,19 @@ Configuration is loaded with `loadConfig({ path })` from `src/config/loader.ts`.
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `pnpm test` | Run tests once (Vitest) |
-| `pnpm test:watch` | Run tests in watch mode |
-| `pnpm typecheck` | Type-check with TypeScript |
-| `pnpm format` | Format code with Biome |
-| `pnpm format:check` | Check formatting without writing |
-| `pnpm lint` | Run the Biome linter |
-| `pnpm lint:fix` | Run the linter and apply fixes |
-| `pnpm check` | Biome: format + lint + organize imports |
-| `pnpm check:fix` | `check` applying fixes |
-| `pnpm build` | Build `dist/` with tsup |
-| `pnpm dev` | Watch build |
+| Command             | Description                             |
+| ------------------- | --------------------------------------- |
+| `pnpm test`         | Run tests once (Vitest)                 |
+| `pnpm test:watch`   | Run tests in watch mode                 |
+| `pnpm typecheck`    | Type-check with TypeScript              |
+| `pnpm format`       | Format code with Biome                  |
+| `pnpm format:check` | Check formatting without writing        |
+| `pnpm lint`         | Run the Biome linter                    |
+| `pnpm lint:fix`     | Run the linter and apply fixes          |
+| `pnpm check`        | Biome: format + lint + organize imports |
+| `pnpm check:fix`    | `check` applying fixes                  |
+| `pnpm build`        | Build `dist/` with tsup                 |
+| `pnpm dev`          | Watch build                             |
 
 ## Continuous integration
 

@@ -1,4 +1,4 @@
-import { Template } from "./commont";
+import type { Template } from "./commont";
 
 export type VersionType = "major" | "minor" | "patch";
 export type ReleaseType = "release" | "prerelease";

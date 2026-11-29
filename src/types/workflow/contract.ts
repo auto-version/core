@@ -22,5 +22,5 @@ export interface WorkflowContract {
    * The current version may come from a Git tag, a version file,
    * or another configured source.
    */
-  currentVersion(): Promise<string|null>;
+  currentVersion(): Promise<string | null>;
 }
