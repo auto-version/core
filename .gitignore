@@ -1,40 +1,33 @@
-# Compiled Lua sources
-luac.out
+# Dependencies
+node_modules/
+.pnpm-store/
 
-# luarocks build files
-*.src.rock
-*.zip
-*.tar.gz
+# Build and artifacts
+dist/
+build/
+out/
+*.tsbuildinfo
 
-# Object files
-*.o
-*.os
-*.ko
-*.obj
-*.elf
+# Tests and coverage
+coverage/
+.vitest-cache/
+.vite/
+*.lcov
 
-# Precompiled Headers
-*.gch
-*.pch
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-*.def
-*.exp
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

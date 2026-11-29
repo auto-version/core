@@ -1,0 +1,67 @@
+name: Lint, format and check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Prevent two fixes from pushing to the same branch at the same time.
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  lint:
+    name: Biome (lint, format, check)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Run lint, format and check (with automatic fixes)
+        id: biome
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm format
+          pnpm check
+          # Files in .gitignore are never tracked, so the diff only includes
+          # source files that Biome actually changed.
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat
+          fi
+
+      - name: Commit and push fixes
+        if: steps.biome.outputs.changed == 'true'
+        env:
+          # Fork PRs do not have write permission with GITHUB_TOKEN.
+          IS_SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'push' }}
+        run: |
+          if [ "$IS_SAME_REPO" != "true" ]; then
+            echo "::warning::Automatic fixes cannot be pushed to forks. Run 'pnpm check:fix' locally."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: apply automatic Biome fixes"
+          git push
